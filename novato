@@ -1,0 +1,166 @@
+# Creating a C file for the "Comparando Cartas" challenge and zipping it for download.
+import zipfile, os, textwrap, pathlib
+
+code = r'''#include <stdio.h>
+#include <string.h>
+
+/*
+  super_trunfo_compare.c - Desafio: nível novato (Comparando Cartas)
+  - Conta com duas cartas pré-definidas no código.
+  - Calcula densidade populacional e PIB per capita.
+  - Compara um único atributo, escolhido em COMPARE_ATTRIBUTE.
+  - Usa if / if-else para decidir o vencedor.
+  - Saída clara e formatada.
+*/
+
+/* Defina o atributo a ser comparado aqui: 
+   1 = População
+   2 = Área
+   3 = PIB
+   4 = Densidade Populacional (menor vence)
+   5 = PIB per Capita
+*/
+#define COMPARE_ATTRIBUTE 1
+
+int main() {
+
+    // ======= Dados da Carta 1 (pré-definida) =======
+    char estado1[] = "SP";
+    char codigo1[] = "A01";
+    char nome1[] = "Sao Paulo";
+    int populacao1 = 12325000;
+    float area1 = 1521.11f;   // km²
+    float pib1 = 699.28f;     // em bilhões
+    int pontos1 = 50;
+
+    // ======= Dados da Carta 2 (pré-definida) =======
+    char estado2[] = "RJ";
+    char codigo2[] = "B02";
+    char nome2[] = "Rio de Janeiro";
+    int populacao2 = 6748000;
+    float area2 = 1200.25f;   // km²
+    float pib2 = 300.50f;     // em bilhões
+    int pontos2 = 30;
+
+    // ======= Cálculos (densidade e PIB per capita) =======
+    float densidade1 = 0.0f, densidade2 = 0.0f;
+    float pib_per_capita1 = 0.0f, pib_per_capita2 = 0.0f;
+
+    if (area1 > 0.0f) {
+        densidade1 = (float)populacao1 / area1;            // hab/km²
+        pib_per_capita1 = (pib1 * 1e9f) / (float)populacao1; // PIB em reais / hab
+    } else {
+        densidade1 = 0.0f;
+        pib_per_capita1 = 0.0f;
+    }
+
+    if (area2 > 0.0f) {
+        densidade2 = (float)populacao2 / area2;
+        pib_per_capita2 = (pib2 * 1e9f) / (float)populacao2;
+    } else {
+        densidade2 = 0.0f;
+        pib_per_capita2 = 0.0f;
+    }
+
+    // ======= Mostrar as cartas e atributos calculados =======
+    printf("===== CARTA 1 =====\\n");
+    printf("Estado: %s\\n", estado1);
+    printf("Código: %s\\n", codigo1);
+    printf("Cidade: %s\\n", nome1);
+    printf("População: %d\\n", populacao1);
+    printf("Área: %.2f km²\\n", area1);
+    printf("PIB: %.2f bilhões de reais\\n", pib1);
+    printf("Pontos Turísticos: %d\\n", pontos1);
+    printf("Densidade Populacional: %.2f hab/km²\\n", densidade1);
+    printf("PIB per Capita: %.2f reais\\n\\n", pib_per_capita1);
+
+    printf("===== CARTA 2 =====\\n");
+    printf("Estado: %s\\n", estado2);
+    printf("Código: %s\\n", codigo2);
+    printf("Cidade: %s\\n", nome2);
+    printf("População: %d\\n", populacao2);
+    printf("Área: %.2f km²\\n", area2);
+    printf("PIB: %.2f bilhões de reais\\n", pib2);
+    printf("Pontos Turísticos: %d\\n", pontos2);
+    printf("Densidade Populacional: %.2f hab/km²\\n", densidade2);
+    printf("PIB per Capita: %.2f reais\\n\\n", pib_per_capita2);
+
+    // ======= Comparação do atributo escolhido =======
+    printf("Comparação de cartas (atributo escolhido: ");
+#if COMPARE_ATTRIBUTE == 1
+    printf("População):\\n\\n");
+    printf("Carta 1 - %s: %d\\n", nome1, populacao1);
+    printf("Carta 2 - %s: %d\\n\\n", nome2, populacao2);
+    if (populacao1 > populacao2) {
+        printf("Resultado: Carta 1 (%s) venceu!\\n", nome1);
+    } else if (populacao1 < populacao2) {
+        printf("Resultado: Carta 2 (%s) venceu!\\n", nome2);
+    } else {
+        printf("Resultado: Empate!\\n");
+    }
+#elif COMPARE_ATTRIBUTE == 2
+    printf("Área):\\n\\n");
+    printf("Carta 1 - %s: %.2f km²\\n", nome1, area1);
+    printf("Carta 2 - %s: %.2f km²\\n\\n", nome2, area2);
+    if (area1 > area2) {
+        printf("Resultado: Carta 1 (%s) venceu!\\n", nome1);
+    } else if (area1 < area2) {
+        printf("Resultado: Carta 2 (%s) venceu!\\n", nome2);
+    } else {
+        printf("Resultado: Empate!\\n");
+    }
+#elif COMPARE_ATTRIBUTE == 3
+    printf("PIB):\\n\\n");
+    printf("Carta 1 - %s: %.2f bilhões\\n", nome1, pib1);
+    printf("Carta 2 - %s: %.2f bilhões\\n\\n", nome2, pib2);
+    if (pib1 > pib2) {
+        printf("Resultado: Carta 1 (%s) venceu!\\n", nome1);
+    } else if (pib1 < pib2) {
+        printf("Resultado: Carta 2 (%s) venceu!\\n", nome2);
+    } else {
+        printf("Resultado: Empate!\\n");
+    }
+#elif COMPARE_ATTRIBUTE == 4
+    printf("Densidade Populacional):\\n\\n");
+    printf("Carta 1 - %s: %.2f hab/km²\\n", nome1, densidade1);
+    printf("Carta 2 - %s: %.2f hab/km²\\n\\n", nome2, densidade2);
+    // menor densidade vence
+    if (densidade1 < densidade2) {
+        printf("Resultado: Carta 1 (%s) venceu!\\n", nome1);
+    } else if (densidade1 > densidade2) {
+        printf("Resultado: Carta 2 (%s) venceu!\\n", nome2);
+    } else {
+        printf("Resultado: Empate!\\n");
+    }
+#elif COMPARE_ATTRIBUTE == 5
+    printf("PIB per Capita):\\n\\n");
+    printf("Carta 1 - %s: %.2f reais\\n", nome1, pib_per_capita1);
+    printf("Carta 2 - %s: %.2f reais\\n\\n", nome2, pib_per_capita2);
+    if (pib_per_capita1 > pib_per_capita2) {
+        printf("Resultado: Carta 1 (%s) venceu!\\n", nome1);
+    } else if (pib_per_capita1 < pib_per_capita2) {
+        printf("Resultado: Carta 2 (%s) venceu!\\n", nome2);
+    } else {
+        printf("Resultado: Empate!\\n");
+    }
+#else
+    printf("Atributo desconhecido)\\n");
+#endif
+
+    return 0;
+}
+'''
+
+# Ensure /mnt/data exists
+path = pathlib.Path("/mnt/data")
+path.mkdir(parents=True, exist_ok=True)
+
+file_path = "/mnt/data/super_trunfo_compare.c"
+with open(file_path, "w") as f:
+    f.write(code)
+
+zip_path = "/mnt/data/super_trunfo_compare.zip"
+with zipfile.ZipFile(zip_path, "w") as zipf:
+    zipf.write(file_path, arcname="super_trunfo_compare.c")
+
+zip_path
