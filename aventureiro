@@ -1,0 +1,99 @@
+from pathlib import Path
+
+code = r'''
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char nome1[50], nome2[50];
+    int pop1, pop2, pts1, pts2;
+    float area1, area2, pib1, pib2;
+    float dens1, dens2;
+
+    // Dados já cadastrados (exemplo)
+    strcpy(nome1, "Pais A");
+    pop1 = 5000000;
+    area1 = 1200.5;
+    pib1 = 250.75;
+    pts1 = 15;
+    dens1 = pop1 / area1;
+
+    strcpy(nome2, "Pais B");
+    pop2 = 8000000;
+    area2 = 1500.2;
+    pib2 = 300.10;
+    pts2 = 20;
+    dens2 = pop2 / area2;
+
+    int opcao;
+
+    printf("===== SUPER TRUNFO - MENU DE COMPARAÇÃO =====\n");
+    printf("1 - População\n");
+    printf("2 - Área\n");
+    printf("3 - PIB\n");
+    printf("4 - Pontos Turísticos\n");
+    printf("5 - Densidade Demográfica\n");
+    printf("Escolha o atributo: ");
+    scanf("%d", &opcao);
+
+    printf("\nComparando %s x %s\n", nome1, nome2);
+
+    switch(opcao) {
+        case 1:
+            printf("Atributo: População\n");
+            printf("%s: %d\n", nome1, pop1);
+            printf("%s: %d\n", nome2, pop2);
+            if(pop1 > pop2) printf("Vencedor: %s\n", nome1);
+            else if(pop2 > pop1) printf("Vencedor: %s\n", nome2);
+            else printf("Empate!\n");
+            break;
+
+        case 2:
+            printf("Atributo: Área\n");
+            printf("%s: %.2f\n", nome1, area1);
+            printf("%s: %.2f\n", nome2, area2);
+            if(area1 > area2) printf("Vencedor: %s\n", nome1);
+            else if(area2 > area1) printf("Vencedor: %s\n", nome2);
+            else printf("Empate!\n");
+            break;
+
+        case 3:
+            printf("Atributo: PIB (bilhões)\n");
+            printf("%s: %.2f\n", nome1, pib1);
+            printf("%s: %.2f\n", nome2, pib2);
+            if(pib1 > pib2) printf("Vencedor: %s\n", nome1);
+            else if(pib2 > pib1) printf("Vencedor: %s\n", nome2);
+            else printf("Empate!\n");
+            break;
+
+        case 4:
+            printf("Atributo: Pontos Turísticos\n");
+            printf("%s: %d\n", nome1, pts1);
+            printf("%s: %d\n", nome2, pts2);
+            if(pts1 > pts2) printf("Vencedor: %s\n", nome1);
+            else if(pts2 > pts1) printf("Vencedor: %s\n", nome2);
+            else printf("Empate!\n");
+            break;
+
+        case 5:
+            printf("Atributo: Densidade Demográfica (menor vence)\n");
+            printf("%s: %.2f\n", nome1, dens1);
+            printf("%s: %.2f\n", nome2, dens2);
+            if(dens1 < dens2) printf("Vencedor: %s\n", nome1);
+            else if(dens2 < dens1) printf("Vencedor: %s\n", nome2);
+            else printf("Empate!\n");
+            break;
+
+        default:
+            printf("Opção inválida!\n");
+            break;
+    }
+
+    return 0;
+}
+'''
+
+path = Path('/mnt/data/super_trunfo_interativo.c')
+path.write_text(code)
+
+path
